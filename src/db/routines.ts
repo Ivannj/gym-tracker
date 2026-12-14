@@ -99,7 +99,7 @@ export async function createExercise(input: Pick<Exercise, 'name' | 'primaryMusc
     equipment: input.equipment,
     category: input.category,
     description: [],
-    image: null,
+    images: [],
     perHand: input.perHand,
     archived: false,
   };

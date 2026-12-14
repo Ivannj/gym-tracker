@@ -1,7 +1,7 @@
 import type { Exercise, ExerciseAlternative, Profile, Settings, TemplateExercise, WorkoutTemplate, Weekday } from '@/domain/types';
 import { nowIso } from '@/lib/dates';
 import { stableId } from '@/lib/ids';
-import { EXERCISE_SEEDS } from '@/seed/exercises';
+import { EXERCISE_SEEDS, imagesFor } from '@/seed/exercises';
 import { ROUTINE_SEEDS } from '@/seed/routines';
 import { db } from './schema';
 import { meta, putRows } from './repo';
@@ -15,7 +15,10 @@ export const DEFAULT_REST = { principal: 120, secundario: 90, aislamiento: 60, s
 /** Carga la rutina inicial y el catálogo la primera vez. Idempotente. */
 export async function ensureSeeded(): Promise<void> {
   const already = await db.workoutTemplates.count();
-  if (already > 0) return;
+  if (already > 0) {
+    await backfillImages();
+    return;
+  }
   const at = nowIso();
 
   const exercises: Exercise[] = EXERCISE_SEEDS.map((e) => ({
@@ -27,7 +30,7 @@ export async function ensureSeeded(): Promise<void> {
     equipment: e.equipment,
     category: e.category,
     description: e.description,
-    image: null,
+    images: imagesFor(e.slug),
     perHand: e.perHand ?? false,
     archived: false,
   }));
@@ -100,4 +103,13 @@ export async function ensureSeeded(): Promise<void> {
     await putRows('settings', [settings]);
     await putRows('profiles', [profile]);
   });
+}
+
+/** Añade fotos nuevas del catálogo a ejercicios ya guardados que aún no tienen. */
+async function backfillImages(): Promise<void> {
+  const rows = await db.exercises.toArray();
+  const updates = rows
+    .filter((e) => (!e.images || e.images.length === 0) && imagesFor(e.slug).length > 0 && e.id === exerciseIdFor(e.slug))
+    .map((e) => ({ ...e, images: imagesFor(e.slug) }));
+  if (updates.length) await putRows('exercises', updates);
 }

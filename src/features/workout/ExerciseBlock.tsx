@@ -16,6 +16,7 @@ import { restLabel } from '@/features/routines/RoutineDetailPage';
 import { useRestTimer } from './RestTimerContext';
 import { SetDetailSheet } from './SetDetailSheet';
 import { SetRow } from './SetRow';
+import { ExerciseThumb } from '@/features/exercises/ExercisesPage';
 
 export function ExerciseBlock({
   se,
@@ -74,6 +75,7 @@ export function ExerciseBlock({
   return (
     <Card className={`${ssClasses} ${se.completed ? 'opacity-80' : ''}`}>
       <button className="w-full text-left p-4 pb-2 flex items-start gap-3" onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}>
+        {ex && <ExerciseThumb ex={ex} size={44} />}
         <div className="flex-1 min-w-0">
           <p className="text-[17px] font-bold leading-snug">{ex?.name ?? '…'}</p>
           {se.isAlternative && planned && <p className="text-xs text-warn mt-0.5">Alternativa de: {planned.name}</p>}

@@ -12,6 +12,20 @@ export interface ExerciseSeed {
 }
 
 /** Catálogo inicial: los ejercicios de la rutina y sus alternativas. */
+/** Ejercicios con fotos en public/exercises/<slug>-0.jpg y -1.jpg. */
+export const SLUGS_WITH_IMAGES = new Set([
+  'press-pecho-maquina', 'press-pecho-mancuernas', 'press-inclinado-maquina', 'press-inclinado-mancuernas',
+  'elevaciones-laterales-mancuernas', 'extension-triceps-cuerda', 'extension-triceps-barra-polea', 'aperturas-maquina',
+  'aperturas-poleas', 'jalon-pecho', 'jalon-convergente-maquina', 'remo-pecho-apoyado', 'remo-sentado-polea',
+  'aperturas-inversas-maquina', 'face-pull-polea', 'curl-biceps-polea', 'curl-martillo-mancuernas', 'prensa-piernas',
+  'hack-squat-maquina', 'curl-femoral-sentado', 'curl-femoral-tumbado', 'extension-cuadriceps',
+  'extension-cuadriceps-unilateral', 'hip-thrust-maquina', 'gemelos-sentado', 'gemelos-de-pie-maquina',
+  'jalon-agarre-neutro', 'jalon-agarre-estrecho',
+]);
+
+export const imagesFor = (slug: string): string[] =>
+  SLUGS_WITH_IMAGES.has(slug) ? [`exercises/${slug}-0.jpg`, `exercises/${slug}-1.jpg`] : [];
+
 export const EXERCISE_SEEDS: ExerciseSeed[] = [
   // PUSH
   {

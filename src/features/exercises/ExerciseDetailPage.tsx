@@ -41,8 +41,18 @@ export function ExerciseDetailPage() {
   return (
     <div>
       <PageHeader title={ex.name} back />
-      <div className="flex gap-4 items-center mt-2">
-        <ExerciseThumb ex={ex} size={88} />
+      {ex.images.length > 0 && (
+        <div className="grid grid-cols-2 gap-2 mt-2">
+          {ex.images.map((src, i) => (
+            <figure key={src} className="relative">
+              <img src={`${import.meta.env.BASE_URL}${src}`} alt={`${ex.name}: posición ${i === 0 ? 'inicial' : 'final'}`} className="w-full aspect-[3/2] rounded-xl object-cover bg-surface-2" />
+              <figcaption className="absolute left-1.5 top-1.5 rounded bg-black/60 px-1.5 text-[11px]">{i === 0 ? 'Inicio' : 'Final'}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      <div className="flex gap-4 items-center mt-3">
+        {ex.images.length === 0 && <ExerciseThumb ex={ex} size={72} />}
         <div className="space-y-1">
           <p className="text-sm">
             <span className="text-muted">Principal: </span>

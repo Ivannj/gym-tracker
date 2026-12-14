@@ -12,8 +12,8 @@ const ORDER: Muscle[] = ['pecho', 'espalda', 'hombros', 'deltoides_posterior', '
 
 export function ExerciseThumb({ ex, size = 48 }: { ex: Exercise; size?: number }) {
   const base = import.meta.env.BASE_URL;
-  return ex.image ? (
-    <img src={`${base}${ex.image}`} alt="" width={size} height={size} className="rounded-xl object-cover bg-surface-2" style={{ width: size, height: size }} loading="lazy" />
+  return ex.images?.[0] ? (
+    <img src={`${base}${ex.images[0]}`} alt="" width={size} height={size} className="rounded-xl object-cover bg-surface-2" style={{ width: size, height: size }} loading="lazy" />
   ) : (
     <div className="rounded-xl bg-surface-2 grid place-items-center text-muted shrink-0" style={{ width: size, height: size }}>
       <Icon name="dumbbell" size={size * 0.45} />

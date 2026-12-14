@@ -23,6 +23,7 @@ import {
 import { db } from '@/db/schema';
 import { startSession } from '@/db/workouts';
 import { TECHNIQUE_LABELS } from '@/domain/labels';
+import { ExerciseThumb } from '@/features/exercises/ExercisesPage';
 import type { ExerciseAlternative, TemplateExercise, Technique } from '@/domain/types';
 
 export function restLabel(t: { restSeconds: number; restMinSeconds: number | null }): string {
@@ -105,7 +106,7 @@ export function RoutineDetailPage() {
               {t.supersetGroup && !prevSuperset && <p className="text-xs font-semibold text-accent mb-1 ml-1">SUPERSERIE {t.supersetGroup}</p>}
               <Card className={`p-4 ${t.supersetGroup ? 'border-l-4 border-l-accent' : ''} ${nextSuperset ? 'rounded-b-md' : ''} ${prevSuperset ? 'rounded-t-md -mt-1' : ''}`}>
                 <div className="flex items-start gap-3">
-                  <span className="text-muted tabular text-sm mt-0.5 w-4">{i + 1}</span>
+                  {ex ? <ExerciseThumb ex={ex} size={44} /> : <span className="w-11" />}
                   <div className="flex-1 min-w-0">
                     <Link to={`/ejercicios/${t.exerciseId}`} className="font-semibold leading-snug">
                       {ex?.name ?? '…'}

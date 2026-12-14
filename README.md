@@ -8,7 +8,7 @@ Aplicación web progresiva (PWA) para registrar entrenamientos de gimnasio desde
 | --- | --- |
 | 1. Arquitectura | Hecha |
 | 2 y 3. Interfaz y funcionalidad | Hechas: Inicio, Rutinas (editables), Entrenamiento activo, Historial (corregible), Progreso, Ejercicios y Ajustes |
-| 4. PWA | Manifest, iconos, service worker y caché offline listos; falta publicar en GitHub Pages |
+| 4. PWA | Manifest, iconos, service worker, caché offline y despliegue en GitHub Pages |
 | 5. Nube (Supabase) | Pendiente: cuenta, sincronización y RLS |
 | 6. Pruebas y entrega | En curso |
 
@@ -67,3 +67,7 @@ src/
   lib/          fechas, ids, utilidades del navegador
 tests/          pruebas (Vitest) y e2e (Playwright)
 ```
+
+## Fotos de ejercicios
+
+Las fotos de `public/exercises/` proceden del proyecto [free-exercise-db](https://github.com/yuhonas/free-exercise-db), que a su vez las tomó de otro proyecto. Según su página, **no son de dominio público**: los derechos pertenecen a sus autores originales. Se usan aquí para uso personal, no comercial; si algún titular lo pide, se retirarán. Los ejercicios sin foto muestran un icono.

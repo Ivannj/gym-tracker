@@ -41,8 +41,8 @@ export interface Exercise extends SyncMeta {
   category: ExerciseCategory;
   /** Puntos clave de técnica, breves. */
   description: string[];
-  /** Ruta relativa dentro de /public, o null si aún no hay imagen. */
-  image: string | null;
+  /** Rutas relativas dentro de /public (posición inicial y final). Vacío si no hay fotos. */
+  images: string[];
   /** El peso se apunta por mancuerna (una en cada mano). */
   perHand: boolean;
   archived: boolean;

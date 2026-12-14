@@ -176,3 +176,12 @@ describe('registro rápido', () => {
     expect(second!.completedAt).toBeNull();
   });
 });
+
+describe('fotos de ejercicios', () => {
+  it('los ejercicios con foto apuntan a archivos que existen', async () => {
+    const { existsSync } = await import('node:fs');
+    const withImages = (await d.exercises.toArray()).filter((e) => e.images.length > 0);
+    expect(withImages.length).toBe(28);
+    for (const e of withImages) for (const src of e.images) expect(existsSync(`public/${src}`), src).toBe(true);
+  });
+});

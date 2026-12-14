@@ -75,6 +75,11 @@ function CardioSheet({ open, onClose, sessionId }: { open: boolean; onClose: () 
         value={type}
         onChange={setType}
       />
+      <img
+        src={`${import.meta.env.BASE_URL}exercises/cardio-${type}-0.jpg`}
+        alt={CARDIO_LABELS[type]}
+        className="mt-3 w-full aspect-[3/2] max-h-40 rounded-xl object-cover bg-surface-2"
+      />
       <div className="grid grid-cols-2 gap-3 mt-3">
         <label>
           <Label>Duración (min)</Label>

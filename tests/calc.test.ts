@@ -14,7 +14,7 @@ function phase(setId: string, weightKg: number, reps: number): SetPhase {
   return { ...base, id: crypto.randomUUID(), setId, sessionId: 's1', order: 1, weightKg, reps };
 }
 function ex(id: string, p: Partial<Exercise> = {}): Exercise {
-  return { ...base, id, slug: id, name: id, primaryMuscles: ['pecho'], secondaryMuscles: [], equipment: 'maquina', category: 'principal', description: [], image: null, perHand: false, archived: false, ...p };
+  return { ...base, id, slug: id, name: id, primaryMuscles: ['pecho'], secondaryMuscles: [], equipment: 'maquina', category: 'principal', description: [], images: [], perHand: false, archived: false, ...p };
 }
 
 describe('volumen', () => {
