@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0b0d0c;
+  --color-surface: #141716;
+  --color-surface-2: #1c201e;
+  --color-line: #272c29;
+  --color-ink: #f2f5f3;
+  --color-muted: #8b948f;
+  --color-accent: #c6f432;
+  --color-accent-ink: #0b0d0c;
+  --color-danger: #ff6b5e;
+  --color-warn: #ffc24b;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* Evita el zoom automático de iOS al enfocar inputs (necesita ≥16px). */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes saved-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.saved-pop {
+  animation: saved-pop 220ms ease-out;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up {
+  animation: sheet-up 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saved-pop,
+  .sheet-up {
+    animation: none;
+  }
+}
