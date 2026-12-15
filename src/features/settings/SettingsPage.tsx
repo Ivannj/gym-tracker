@@ -92,7 +92,6 @@ export function SettingsPage() {
         </div>
         <p className="text-xs text-muted mt-3">Se usan al añadir ejercicios nuevos. Cada ejercicio de la rutina tiene su propio descanso, editable en Rutinas.</p>
         <div className="mt-2 divide-y divide-line">
-          <Toggle checked={settings.timerSound} onChange={(v) => updS({ timerSound: v })} label="Sonido al terminar el descanso" />
           <Toggle checked={settings.keepScreenOn} onChange={(v) => updS({ keepScreenOn: v })} label="Mantener la pantalla encendida al entrenar" />
         </div>
       </Card>

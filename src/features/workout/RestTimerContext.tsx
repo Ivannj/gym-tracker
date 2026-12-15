@@ -1,7 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as T from '@/domain/timer';
-import { useSettings } from '@/db/hooks';
-import { beep, unlockAudio } from '@/lib/sound';
 
 const KEY = 'gym-tracker.rest-timer';
 
@@ -31,13 +29,12 @@ function load(): T.RestTimerState | null {
 export function RestTimerProvider({ children }: { children: ReactNode }) {
   const [timer, setTimer] = useState<T.RestTimerState | null>(load);
   const [now, setNow] = useState(Date.now());
-  const beeped = useRef(false);
-  const settings = useSettings();
+  const alerted = useRef(false);
 
   useEffect(() => {
     if (timer) localStorage.setItem(KEY, JSON.stringify(timer));
     else localStorage.removeItem(KEY);
-    beeped.current = timer ? T.isFinished(timer) : false;
+    alerted.current = timer ? T.isFinished(timer) : false;
   }, [timer]);
 
   useEffect(() => {
@@ -48,14 +45,15 @@ export function RestTimerProvider({ children }: { children: ReactNode }) {
 
   const finished = timer ? T.isFinished(timer, now) : false;
   useEffect(() => {
-    if (finished && !beeped.current) {
-      beeped.current = true;
-      if (settings?.timerSound !== false) beep();
+    // Sin sonido a propósito: el audio web corta la música del iPhone.
+    // Solo aviso visual y, donde exista (Android), una vibración.
+    if (finished && !alerted.current) {
+      alerted.current = true;
+      navigator.vibrate?.([200, 100, 200]);
     }
-  }, [finished, settings?.timerSound]);
+  }, [finished]);
 
   const start = useCallback((seconds: number, label: string) => {
-    unlockAudio();
     if (seconds <= 0) return;
     setTimer(T.startTimer(seconds, label));
     setNow(Date.now());
@@ -68,10 +66,7 @@ export function RestTimerProvider({ children }: { children: ReactNode }) {
       finished,
       start,
       pause: () => setTimer((t) => (t ? T.pause(t) : t)),
-      resume: () => {
-        unlockAudio();
-        setTimer((t) => (t ? T.resume(t) : t));
-      },
+      resume: () => setTimer((t) => (t ? T.resume(t) : t)),
       add: (s: number) => setTimer((t) => (t ? T.addTime(t, s) : t)),
       reset: () => setTimer((t) => (t ? T.reset(t) : t)),
       stop: () => setTimer(null),

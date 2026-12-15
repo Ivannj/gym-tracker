@@ -12,6 +12,14 @@ const URL = process.argv[2] ?? 'http://localhost:4173/gym-tracker/';
 const SHOTS = process.argv[3];
 const browser = await chromium.launch();
 const context = await browser.newContext({ ...devices['iPhone 13'] });
+await context.addInitScript(() => {
+  // Detecta cualquier intento de reproducir audio (cortaría la música del iPhone).
+  window.__audioUsed = 0;
+  const mark = () => { window.__audioUsed++; };
+  window.AudioContext = class { constructor() { mark(); } };
+  window.webkitAudioContext = window.AudioContext;
+  HTMLMediaElement.prototype.play = function () { mark(); return Promise.resolve(); };
+});
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -51,6 +59,7 @@ ok(true, 'el descanso arranca al guardar la serie');
 await kg.nth(1).fill('45');
 await reps.nth(1).fill('11');
 await page.getByRole('button', { name: 'Guardar serie' }).first().click();
+await page.getByRole('button', { name: 'Desmarcar serie' }).nth(1).waitFor();
 await shot('04-series');
 
 // Sin conexión: recargar y seguir registrando
@@ -102,6 +111,7 @@ await shot('08-ejercicios');
 await page.goto(URL + '#/rutinas');
 await shot('09-rutinas');
 await context.setOffline(false);
+ok((await page.evaluate(() => window.__audioUsed)) === 0, 'la app no usa audio en ningún momento');
 
 ok(errors.length === 0, `sin errores en consola${errors.length ? ': ' + errors.join(' | ') : ''}`);
 await browser.close();

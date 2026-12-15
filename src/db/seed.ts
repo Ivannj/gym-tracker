@@ -80,7 +80,6 @@ export async function ensureSeeded(): Promise<void> {
     restDefaults: DEFAULT_REST,
     schedule,
     theme: 'dark',
-    timerSound: true,
     keepScreenOn: true,
   };
 

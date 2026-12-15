@@ -71,7 +71,6 @@ export interface Settings extends SyncMeta {
   /** Días previstos de cada rutina (0 = lunes). Orientativo: el próximo entreno sigue la secuencia. */
   schedule: Record<Weekday, string | null>;
   theme: 'dark';
-  timerSound: boolean;
   keepScreenOn: boolean;
 }
 
